@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b1919">
+  <meta name="description" content="星潮秘仪 · 一张来自夜海的命运签。四枚星谕，编织一次独属于你的旅途。">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="星潮秘仪 | The Night Atlas">
+  <meta property="og:description" content="在夜海与星辰之间，抽出属于你的四枚命运牌。">
+  <title>星潮秘仪 · The Night Atlas</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <svg class="svg-store" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <defs>
+      <symbol id="icon-spark" viewBox="0 0 60 60"><path d="M30 2C32 19 41 28 58 30 41 32 32 41 30 58 28 41 19 32 2 30 19 28 28 19 30 2Z"/><path d="M7 7l8 8M53 7l-8 8M7 53l8-8M53 53l-8-8" stroke-width=".9"/></symbol>
+      <symbol id="icon-world" viewBox="0 0 100 100"><circle cx="50" cy="50" r="32"/><circle cx="50" cy="50" r="20"/><ellipse cx="50" cy="50" rx="10" ry="32"/><path d="M18 50h64M25 32h50M25 68h50M50 10v80"/><circle cx="50" cy="50" r="4" fill="currentColor" stroke="none"/></symbol>
+      <symbol id="icon-self" viewBox="0 0 100 100"><path d="M50 13 66 29 50 46 34 29 50 13ZM50 46v39M30 85h40M23 74l13-30 14 10 14-10 13 30"/><circle cx="50" cy="46" r="25"/><path d="M21 20 13 12M79 20l8-8M12 54h11M77 54h11"/></symbol>
+      <symbol id="icon-call" viewBox="0 0 100 100"><circle cx="50" cy="50" r="31"/><path d="M50 8v84M8 50h84M31 31l38 38M69 31 31 69"/><path d="M50 22 58 42 78 50 58 58 50 78 42 58 22 50 42 42Z"/><circle cx="50" cy="50" r="5" fill="currentColor" stroke="none"/></symbol>
+      <symbol id="icon-change" viewBox="0 0 100 100"><path d="M25 72C5 40 32 12 60 20c22 6 32 33 14 52-13 15-39 12-46-5-6-15 2-29 15-28 14 1 19 19 5 25"/><path d="M72 12 75 27 90 30 75 33 72 48 69 33 54 30 69 27Z"/><circle cx="28" cy="29" r="3"/><circle cx="77" cy="75" r="3"/></symbol>
+      <symbol id="icon-moon" viewBox="0 0 100 100"><path d="M68 18A35 35 0 1 0 82 68 36 36 0 0 1 68 18Z"/><circle cx="27" cy="21" r="3"/><path d="M72 15v12M66 21h12"/></symbol>
+      <symbol id="icon-wave" viewBox="0 0 100 100"><path d="M9 45Q20 31 31 45T53 45T75 45T97 45M9 59Q20 45 31 59T53 59T75 59T97 59M9 73Q20 59 31 73T53 73T75 73T97 73"/><path d="M50 6v23M43 17h14"/></symbol>
+      <symbol id="icon-flame" viewBox="0 0 100 100"><path d="M50 91C24 91 12 69 23 48c6-11 18-23 16-37 18 7 28 25 26 39 7-3 11-10 12-18 16 27 8 59-27 59Z"/><path d="M49 82C35 82 31 68 40 57c3-4 6-9 5-14 14 9 21 22 15 33-3 4-7 6-11 6Z"/></symbol>
+    </defs>
+  </svg>
+  <canvas id="starfield" class="starfield" aria-hidden="true"></canvas>
+  <div class="ambient-glow" aria-hidden="true"></div>
+  <div class="grain" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <a class="brand" href="./" aria-label="星潮秘仪首页">
+      <span class="brand-seal"><svg viewBox="0 0 60 60"><use href="#icon-spark"/></svg></span>
+      <span><strong>星潮秘仪</strong><small>THE NIGHT ATLAS</small></span>
+    </a>
+    <nav class="header-actions" aria-label="网站功能">
+      <button class="header-link" id="libraryButton" type="button"><span class="link-mark">◇</span> 我的藏页</button>
+      <button class="header-link" id="aboutButton" type="button"><span class="link-mark">✦</span> 使用说明</button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" aria-label="星潮秘仪抽牌体验">
+      <div class="hero-overline"><span class="faint-line"></span>THE ORACLE OF TIDES<span class="faint-line"></span></div>
+      <p class="hero-pretitle">当夜海退潮，四道星光将留下答案</p>
+      <h1 class="hero-title">星<span class="hero-title-dot">✧</span>潮<span class="hero-title-gap"></span>秘仪</h1>
+      <p class="hero-latin">A Reading Beneath the Stars</p>
+      <div class="under-title" aria-hidden="true"><span></span><svg viewBox="0 0 60 60"><use href="#icon-spark"/></svg><span></span></div>
+
+      <div class="scene" id="scene">
+        <div class="scene-haze" aria-hidden="true"></div>
+        <svg class="astrolabe" viewBox="0 0 920 490" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+          <defs><linearGradient id="orbit-stroke" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b7e6cc" stop-opacity=".1"/><stop offset=".48" stop-color="#d4ad74" stop-opacity=".7"/><stop offset="1" stop-color="#8ebcaf" stop-opacity=".12"/></linearGradient></defs>
+          <g fill="none" stroke="url(#orbit-stroke)">
+            <ellipse cx="460" cy="247" rx="335" ry="169" stroke-width=".65" stroke-dasharray="1 8"/>
+            <circle cx="460" cy="245" r="198" stroke-width=".7"/>
+            <circle cx="460" cy="245" r="177" stroke-width=".45" stroke-dasharray="2 12"/>
+            <ellipse cx="460" cy="245" rx="280" ry="78" stroke-width=".7" transform="rotate(-26 460 245)"/>
+            <ellipse cx="460" cy="245" rx="280" ry="78" stroke-width=".55" transform="rotate(26 460 245)"/>
+            <path d="M460 30V460 M232 245H688" stroke-opacity=".24" stroke-width=".7"/>
+            <path d="M305 100 615 390 M305 390 615 100" stroke-opacity=".18"/>
+            <circle cx="460" cy="245" r="7" stroke-width=".6"/><circle cx="460" cy="245" r="2" fill="#d4ad74" stroke="none"/>
+          </g>
+          <g fill="#e1c790"><circle cx="460" cy="47" r="2"/><circle cx="460" cy="443" r="1.5"/><circle cx="262" cy="245" r="1.5"/><circle cx="658" cy="245" r="1.5"/><circle cx="177" cy="179" r="1"/><circle cx="743" cy="311" r="1"/></g>
+          <g fill="#adcac1" opacity=".6" font-size="12" font-family="Georgia,serif" letter-spacing="3"><text x="455" y="33">N</text><text x="455" y="475">S</text><text x="225" y="249">W</text><text x="679" y="249">E</text></g>
+        </svg>
+        <div class="scene-center-glow" aria-hidden="true"></div>
+        <div id="deck" class="deck" data-phase="sealed" aria-live="off"></div>
+        <div class="scene-edge edge-left" aria-hidden="true">Ⅰ · Ⅱ</div>
+        <div class="scene-edge edge-right" aria-hidden="true">Ⅲ · Ⅳ</div>
+      </div>
+
+      <div class="interaction-wrap">
+        <div class="interact-topline"><span>CHOOSE YOUR TIDE</span><span id="readingStatus">Ⅰ · Ⅱ · Ⅲ · Ⅳ</span></div>
+        <div class="mood-picker" role="group" aria-label="选择命运氛围">
+          <button type="button" class="mood is-active" data-mood="all" aria-pressed="true"><span>✧</span> 任由星辰</button>
+          <button type="button" class="mood" data-mood="serene" aria-pressed="false"><span>◌</span> 静夜漫游</button>
+          <button type="button" class="mood" data-mood="wonder" aria-pressed="false"><span>✦</span> 奇境秘闻</button>
+          <button type="button" class="mood" data-mood="storm" aria-pressed="false"><span>☽</span> 风暴边缘</button>
+        </div>
+        <div class="draw-row">
+          <span class="draw-ornament" aria-hidden="true">⌁ ──────</span>
+          <button id="drawButton" class="draw-button" type="button"><span class="draw-button-spark">✧</span><span id="drawLabel">翻开命运的夜页</span><span class="draw-button-spark">✧</span></button>
+          <span class="draw-ornament" aria-hidden="true">────── ⌁</span>
+        </div>
+        <p class="interaction-hint" id="interactionHint">四枚星谕：去处 / 身份 / 召唤 / 变数。每次抽牌，都会生成一个新的故事开端。</p>
+      </div>
+    </section>
+
+    <section class="reading" id="reading" aria-live="polite" aria-label="本次命运牌阵解读">
+      <div class="reading-main">
+        <div class="reading-top"><span>THE READING · <span id="readingNo">NO. 0000</span></span><svg viewBox="0 0 60 60"><use href="#icon-spark"/></svg><span>四星为证</span></div>
+        <h2 id="readingTitle">群星尚未开口</h2>
+        <p id="readingStory" class="reading-story">当你翻开第一张星图，夜海便开始记起你的名字。</p>
+        <div class="reading-grid" id="readingGrid"></div>
+        <div class="reading-actions">
+          <button type="button" id="saveButton" class="action-button action-primary"><span>✧</span> 收藏这页命运</button>
+          <button type="button" id="shareButton" class="action-button"><span>↗</span> 分享给朋友</button>
+          <button type="button" id="copyButton" class="action-button"><span>▤</span> 复制故事</button>
+        </div>
+        <div class="reading-footer">※ 点选上方牌面可锁定它；下次重抽时，锁定的那张会留下。</div>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <span>EST. 2026 · AN ORIGINAL INTERACTIVE STUDY</span>
+      <span>以开源牌阵的交互理念为启发，所有故事、视觉与组件均重新设计。</span>
+      <span>谨以此页，赠予相信偶然的人。</span>
+    </footer>
+  </main>
+
+  <dialog id="libraryDialog" class="overlay-dialog" aria-label="我的命运藏页">
+    <div class="dialog-shell">
+      <div class="dialog-heading"><div><div class="dialog-kicker">THE ARCHIVE</div><h2>夜航藏页</h2><p>浏览收藏，或者将已经抽出的故事重新翻开。</p></div><button type="button" class="close-dialog" data-close="libraryDialog" aria-label="关闭">✕</button></div>
+      <div id="savedList" class="saved-list"></div>
+      <div class="dialog-foot"><span>收藏仅保存在当前浏览器 · 分享链接不会泄露个人数据</span></div>
+    </div>
+  </dialog>
+  <dialog id="aboutDialog" class="overlay-dialog" aria-label="关于星潮秘仪">
+    <div class="dialog-shell">
+      <div class="dialog-heading"><div><div class="dialog-kicker">HOW TO PLAY</div><h2>写给初次夜航的你</h2><p>这是一款可以送给朋友玩的原创命运叙事小作品。</p></div><button type="button" class="close-dialog" data-close="aboutDialog" aria-label="关闭">✕</button></div>
+      <div class="about-body"><p><b>01 · 选择潮汐</b>　选择一种气氛，或者将一切交给随机。</p><p><b>02 · 翻开星图</b>　四张牌分别回答：你将去往哪里、以什么身份、遇见什么召唤、又有什么变数。</p><p><b>03 · 留下一张</b>　点击已经翻开的卡片，可以锁定它。再次抽牌时，它不会改变。</p><p><b>04 · 带走故事</b>　点击分享，把相同的四张牌带进朋友的浏览器；也可以在当前浏览器收藏。</p><hr><p>创作说明：借鉴 <a href="https://github.com/ceshihaox-dotcom/mingyun-paizhen" target="_blank" rel="noopener">命运牌阵</a>（MIT 代码许可）的扇形发牌、错峰翻牌与收牌过场思路；本文案、风格、符号、星图与互动实现均为重新制作。并非原作者的官方版本。</p></div>
+    </div>
+  </dialog>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
