@@ -21,13 +21,16 @@ Velunelle 的前端设计资产库：保存**认可过的视觉模块、动效�
 ## 第三批资产：Snow Studies（原创动效复现）
 
 - [SN-001 冰蓝星辉](effects/SN-001-blue-glow/index.html)：独立蓝色飘雪参考。
-- [SN-002 雪晶穿梭](effects/SN-002-white-tunnel/versions/index.html)：历史版本与当前实验版。
+- [SN-002 雪晶穿梭](effects/SN-002-white-tunnel/versions/index.html)：v3.2 已暂存、用户并不满意，当前停止迭代；15 版历史与素材均保留。
 - [SN-002 全版本目录](effects/SN-002-white-tunnel/VERSION_CATALOG.md)：现存15个可试玩历史版本，当前暂用 v3.2；继续由用户集中批注，未确认前不删除。
 - [SN-002 旧批注及研发记录](effects/SN-002-white-tunnel/VERSION_REVIEW.md)：此前反馈与 v2.9–v3.2 的迭代问题。
 - [SN-002 v1.0 运动基准](effects/SN-002-white-tunnel/MOTION_APPROVED.md)：包含速度与淡入、放大、淡出的近景编排，不可只复制公式。
 - [独立冰晶素材与参数](effects/SN-002-white-tunnel/assets/ice-crystals-v2.3.json)：后期素材已经单独冻结，不会随实验版删除。
 - [手机端版本对照网页](https://vespera-canvas-sn002.vercel.app/compare/)：逐版观看并填写批注；正式版仍待用户验收。
 - [共享 Canvas 引擎](effects/shared/snow-engine.js)、[背景说明](effects/SNOW_README.md)。
+
+- [SK-002 视觉开发与验收门禁](skills/SK-002-visual-brief-and-qa.md)：针对本项目反复返工建立的可执行开发规范。
+- [Miroir Notes 来源阅读笔记](docs/MIROIR_NOTES_STUDY_2026-12-10.md)：任务书、踩坑、开袋即食 Skill、建模工作流的来源与取舍。
 
 ## 使用规则
 
