@@ -32,6 +32,13 @@ Velunelle 的前端设计资产库：保存**认可过的视觉模块、动效�
 - [SK-002 视觉开发与验收门禁](skills/SK-002-visual-brief-and-qa.md)：针对本项目反复返工建立的可执行开发规范。
 - [Miroir Notes 来源阅读笔记](docs/MIROIR_NOTES_STUDY_2026-12-10.md)：任务书、踩坑、开袋即食 Skill、建模工作流的来源与取舍。
 
+
+## 第四批资产：CR-001 · 星潮秘仪（命运卡牌交互原创实验）
+
+- [可以发给朋友玩的在线网页](https://velunelle-night-atlas.vercel.app/)：四张卡牌依次铺开与翻面，生成原创叙事；支持筛选、锁牌重抽、收藏和分享相同结果。
+- [源码与操作说明](effects/CR-001-night-atlas/README.md)：独立 HTML/CSS/JS 和 18×16×16×16 的原创词库；深海绿、古铜金与星盘视觉设计。
+- [交互实现与验收证据](effects/CR-001-night-atlas/QA.md)：按功能操作验证，不把部署成功冒充视觉验收。参考开源 [命运牌阵](https://github.com/ceshihaox-dotcom/mingyun-paizhen) 的动画编排理念，故事与视觉均独立制作。
+
 ## 使用规则
 
 1. 先按资产编号查询对应源码，不重新搜索相同效果。
