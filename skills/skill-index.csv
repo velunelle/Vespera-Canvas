@@ -1,2 +1,3 @@
 ﻿"编号","名称","一句话解释","来自哪个作品","官方Skill来源","已用过的工程源码","以后怎么用","当前是否安装","备注"
 "SK-001","夜雨城 / Night Rain City","三维夜间城市工具包，负责街道、楼宇、光影、店铺和漫游的基础能力","第二个圣诞夜（历史文件名：第十二个圣诞夜）","https://github.com/Hyraland/night-rain-city-skill","https://github.com/velunelle/the-second-christmas-night","先读SK-001文档和原项目源码；新城市再按官方SKILL.md调用","当前ChatGPT环境未发现该Skill；项目源码已保存","不重复归档整个引擎；保留两个既有版本"
+"SK-002","视觉任务书与动态验收门禁","在细化与重做前锁定资产，要求真实动态证据和最小改动，避免反复返工","SN-002 雪晶穿梭及后续前端设计","参考 https://miroir-notes.pages.dev/全文/design-brief.md（方法提炼，非复制原 Skill）","skills/SK-002-visual-brief-and-qa.md","开发视觉作品先读本仓库的 SK-002 与 AGENTS.md，按目标-冻结项-只改项-动态回归流程执行","未安装插件；仅已保存在仓库","引用来源和个人适用边界见 docs/MIROIR_NOTES_STUDY_2026-12-10.md"
