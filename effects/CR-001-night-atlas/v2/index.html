@@ -1,0 +1,28 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#100d21"><meta name="description" content="星潮秘仪·晶心星环｜一座可以与你的命运互动的星象剧场。"><meta property="og:title" content="晶心星环 · 命运剧场"><meta property="og:description" content="穿过碎晶星轨，开启只属于你的四枚命运。"><title>晶心星环 · The Astral Reliquary</title><link rel="stylesheet" href="./styles.css"></head><body>
+<div class="world" id="world">
+  <div class="painterly" aria-hidden="true"></div>
+  <div class="world-smoke smoke-a" aria-hidden="true"></div><div class="world-smoke smoke-b" aria-hidden="true"></div>
+  <canvas id="dust" aria-hidden="true"></canvas>
+  <svg class="world-lines" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="none" stroke="#cbadf5"><ellipse cx="800" cy="460" rx="590" ry="278" stroke-opacity=".24" stroke-width=".8" transform="rotate(-12 800 460)"/><ellipse cx="800" cy="460" rx="680" ry="175" stroke-opacity=".35" stroke-width=".8" transform="rotate(12 800 460)"/><circle cx="800" cy="460" r="306" stroke-opacity=".2" stroke-width="1"/><circle cx="800" cy="460" r="380" stroke-opacity=".13" stroke-dasharray="2 13"/><path d="M0 460H1600 M800 0V900" stroke-opacity=".1" stroke-dasharray="2 10"/></g></svg>
+  <div class="eye" id="eye">
+    <div class="halo halo-beyond" aria-hidden="true"></div>
+    <div class="orbital wheel-outer" aria-hidden="true"></div><div class="orbital wheel-middle" aria-hidden="true"></div><div class="orbital wheel-inner" aria-hidden="true"></div>
+    <svg class="sigil" viewBox="0 0 600 600" aria-hidden="true"><defs><path id="topArc" d="M95 300 A205 205 0 0 1 505 300"/></defs><g fill="none" stroke="#ceaffd"><circle cx="300" cy="300" r="262" stroke-opacity=".26" stroke-width=".9"/><circle cx="300" cy="300" r="238" stroke-opacity=".56" stroke-width=".8" stroke-dasharray="1.5 7"/><circle cx="300" cy="300" r="194" stroke-opacity=".7" stroke-width="1"/><circle cx="300" cy="300" r="171" stroke-opacity=".5" stroke-dasharray="2 7"/><circle cx="300" cy="300" r="118" stroke-opacity=".35" stroke-dasharray="1 8"/><path d="M300 28V572 M28 300H572 M114 114L486 486 M486 114L114 486" stroke-opacity=".18"/><ellipse cx="300" cy="300" rx="290" ry="77" transform="rotate(-19 300 300)" stroke-opacity=".56"/><ellipse cx="300" cy="300" rx="290" ry="77" transform="rotate(19 300 300)" stroke-opacity=".29"/></g><g fill="#fae2ff" font-size="10" font-family="Georgia" letter-spacing="2" opacity=".65"><text x="296" y="23">XII</text><text x="296" y="590">VI</text><text x="15" y="305">IX</text><text x="562" y="305">III</text></g></svg>
+    <div class="halo halo-front" aria-hidden="true"></div>
+    <div class="glass-core" id="glassCore" aria-hidden="true"><div class="gem-aura"></div><canvas id="gem" width="520" height="520"></canvas><div class="gem-sheen"></div><div class="gem-light"></div></div>
+    <div class="orbital-cards" id="cards" aria-live="polite"></div>
+    <div class="filaments" aria-hidden="true"><i></i><i></i><i></i></div>
+  </div>
+  <header class="hud header"><div class="brand-mark"><span class="mark">✦</span><div>晶心星环<small>THE ASTRAL RELIQUARY</small></div></div><div class="chapter"><span>OBSERVATORY / 001</span><strong id="cycleNo">245</strong></div></header>
+  <div class="left-notation hud" aria-hidden="true"><b>星界档案 · ORACLE</b><span>ARCHIVE OF UNKNOWN TOMORROWS</span><span>◇ THE THIRTEENTH CONSTELLATION ◇</span></div>
+  <div class="right-notation hud" aria-hidden="true"><span>00 : 00 : <em id="clockNumber">00</em></span><span>CELESTIAL COORDINATES</span></div>
+  <div class="chapter-index hud" aria-hidden="true"><span>✦</span><span>THE ORBIT OF FATE</span><span>✦</span></div>
+  <div class="stage-label hud" id="stageLabel"><span>Ⅰ · THE AWAKENING</span><strong>触碰晶心，唤醒命运之环</strong><small>星光将从虚无之中交还你四个答案</small></div>
+  <div class="actions hud"><button class="primary-btn" id="drawBtn"><span class="icon-btn">✦</span><span id="drawLabel">开启命运之环</span><span class="btn-arrow">↗</span></button><button class="secondary-btn" id="resetBtn" type="button" title="重置卡阵" aria-label="重置卡阵">↺</button></div>
+  <div class="bottom-left hud"><button id="historyBtn">◇ 典藏命运</button><button id="aboutBtn">◌ 玩法说明</button></div><div class="bottom-right hud">EST. MMXXVI <span class="spacer"></span> ✧ ORIGINAL STUDY</div>
+  <div class="reading" id="reading" aria-live="polite"><button class="reading-close" id="readingClose" aria-label="收起阅读">×</button><div class="reading-head">AFTER THE STARS HAVE SPOKEN <span id="readingNumber">№ 0001</span></div><h1 id="readingTitle">未被揭开的命运</h1><p id="readingCopy"></p><div class="reading-details" id="readingDetails"></div><div class="reading-actions"><button id="lockInfo">✧ 点击环上的牌可锁定</button><button id="saveBtn">✦ 收藏此刻</button><button id="shareBtn">↗ 分享同一命运</button></div></div>
+  <div class="overlay" id="overlay" hidden><div class="overlay-panel"><button id="overlayClose" class="overlay-x">×</button><div class="overlay-kicker" id="overlayKicker">CELESTIAL ARCHIVE</div><h2 id="overlayTitle">星象档案</h2><div id="overlayBody"></div></div></div>
+  <div class="toast" id="toast" role="status"></div>
+</div>
+<script src="./mesh.js"></script><script src="./app.js"></script>
+</body></html>
