@@ -111,7 +111,7 @@
     $$('.oracle-card',deck).forEach((card,i)=>card.addEventListener('click',()=>toggleLock(i)));
   }
   function fillCards(reading){$$('.oracle-card',deck).forEach((card,i)=>{const p=reading.picks[i];$('.card-name',card).textContent=p.name;$('.card-caption',card).textContent=p.sub;card.classList.toggle('is-locked',locks[i]);card.setAttribute('aria-pressed',String(locks[i]));card.setAttribute('aria-label',`${DECKS[i].label}：${p.name}，${locks[i]?'已锁定，点击解锁':'点击锁定'}`)})}
-  function selectMood(m,quiet=false){if(busy)return;const v=['all','serene','wonder','storm'].includes(m)?m:'all';mood=v;$$('.mood').forEach(btn=>{const active=btn.dataset.mood===v;btn.classList.toggle('is-active',active);btn.setAttribute('aria-pressed',String(active))});if(!quiet&&phase!=='sealed')tell('潮汐已改变，下一轮起生效。')}
+  function selectMood(m,quiet=false){if(busy&&!quiet)return;const v=['all','serene','wonder','storm'].includes(m)?m:'all';mood=v;$$('.mood').forEach(btn=>{const active=btn.dataset.mood===v;btn.classList.toggle('is-active',active);btn.setAttribute('aria-pressed',String(active))});if(!quiet&&phase!=='sealed')tell('潮汐已改变，下一轮起生效。')}
   function choose(preselected){if(preselected)return preselected;const picks=DECKS.map((d,i)=>{
     if(current&&locks[i])return current.picks[i];
     const pool=i===0?idxItems(mood):d.items;
